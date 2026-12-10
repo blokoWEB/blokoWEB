@@ -88,7 +88,10 @@ export default async function TournamentDetailPage({ params }: PageProps<"/torne
     tournament.youtubeFilter ?? tournament.name
   )}`;
 
+  const hasPrizes = !!tournament.prizes?.length;
+
   const sections = [
+    hasPrizes ? { id: "premios", label: "Prémios" } : null,
     tournament.padelteamsCid && schedule ? { id: "competicao", label: "Jogos e grupos" } : null,
     showYoutube ? { id: "diretos", label: "Diretos" } : null,
     showReplays ? { id: "videos", label: "Vídeos" } : null,
@@ -98,7 +101,10 @@ export default async function TournamentDetailPage({ params }: PageProps<"/torne
 
   return (
     <div>
-      <ParallaxDive image="/images/real-tournament.jpg">
+      <ParallaxDive
+        image={tournament.cover ?? "/images/real-tournament.jpg"}
+        desktopPosition={tournament.coverPosition}
+      >
         <p className="font-display text-xs tracking-[0.4em] uppercase text-[var(--color-lime)] mb-4">
           {tournament.tag}
         </p>
@@ -131,7 +137,13 @@ export default async function TournamentDetailPage({ params }: PageProps<"/torne
           >
             {tournament.poster && (
               <div className="relative w-full max-w-[14rem] mx-auto sm:max-w-sm lg:max-w-none lg:mx-0 aspect-[4/5] rounded-2xl overflow-hidden glow-lime">
-                <Image src={tournament.poster} alt={tournament.name} fill className="object-cover" />
+                <Image
+                  src={tournament.poster}
+                  alt={tournament.name}
+                  fill
+                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 24rem, 14rem"
+                  className="object-cover"
+                />
               </div>
             )}
 
@@ -247,6 +259,41 @@ export default async function TournamentDetailPage({ params }: PageProps<"/torne
             ))}
           </div>
         </nav>
+      )}
+
+      {hasPrizes && (
+        <section id="premios" className="container-bloko scroll-mt-40 py-12 sm:py-20">
+          <ScrollReveal className="max-w-2xl mb-10">
+            <p className="font-display text-xs tracking-[0.3em] uppercase text-[var(--color-blue-soft)] mb-4">
+              Prémios
+            </p>
+            <h2 className="font-display font-bold text-3xl md:text-4xl uppercase">
+              O que se ganha
+            </h2>
+          </ScrollReveal>
+          <div className="grid md:grid-cols-2 gap-5">
+            {tournament.prizes!.map((group, i) => (
+              <ScrollReveal key={group.title} delay={i * 0.08}>
+                <div className="glass-card rounded-2xl p-6 h-full">
+                  <p className="flex items-center gap-2 font-display uppercase text-xs text-[var(--color-lime)] mb-4">
+                    <Trophy size={15} /> {group.title}
+                  </p>
+                  <ul className="space-y-2">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="text-sm text-[var(--color-text-muted)] flex items-start gap-2"
+                      >
+                        <CheckCircle2 size={15} className="text-[var(--color-lime)] shrink-0 mt-0.5" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
       )}
 
       {hasCompetition && schedule && (

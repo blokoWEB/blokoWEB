@@ -68,6 +68,7 @@ export const navLinks: NavLink[] = [
       { href: "/padel/aulas", label: "Aulas de Padel" },
       { href: "/academia", label: "Academia BLOKO" },
       { href: "/torneios", label: "Torneios" },
+      { href: "/torneios/ii-torneio-social-mudda-domus", label: "Torneio Mudda Domus", nested: true },
       { href: "/torneios/torneio-social-outubro-2026", label: "Torneio Carlsberg", nested: true },
       { href: "/padel/precario", label: "Preçário" },
     ],
@@ -464,6 +465,12 @@ export type TournamentEntry = {
   summary: string;
   details?: string[];
   poster?: string | null;
+  /** Foto de fundo do topo da página do torneio (sem esta, usa-se /images/real-tournament.jpg). */
+  cover?: string;
+  /** background-position da foto de topo em ecrãs largos (ex.: "center 30%" numa foto vertical). */
+  coverPosition?: string;
+  /** Prémios por lugar, mostrados na página do torneio. */
+  prizes?: { title: string; items: string[] }[];
   registerUrl?: string;
   regulamentoUrl?: string;
   partnerUrl?: string;
@@ -536,7 +543,62 @@ const torneioSocialOutubro2026: TournamentEntry = {
   ],
 };
 
-export const upcomingTournaments: TournamentEntry[] = [];
+// II Torneio Social Mudda Domus — 7 a 10 de Janeiro de 2027 (competição 8008 na PadelTeams).
+const iiTorneioSocialMuddaDomus: TournamentEntry = {
+  slug: "ii-torneio-social-mudda-domus",
+  name: "II Torneio Social Mudda Domus",
+  dates: "7 a 10 de Janeiro de 2027",
+  tag: "Rede Imobiliária Mudda Domus",
+  summary: "+700€ em prémios, categorias M3 a M6, F5, F6, MX4 e MX5.",
+  details: [
+    "Categorias: M3, M4, M5, M6, F5, F6, MX4 e MX5",
+    "Inscrição: 23€ na 1.ª categoria, 17€ na 2.ª",
+    "Até 28 de Dezembro: t-shirt personalizada com o nome do atleta",
+    "Depois de 28 de Dezembro: t-shirt sem personalização",
+    "Inscrições até 4 de Janeiro",
+  ],
+  poster: "/images/posters/poster-ii-torneio-social-mudda-domus.webp",
+  cover: "/images/torneios/mudda-domus-ii-salto.jpg",
+  coverPosition: "center 25%",
+  prizes: [
+    {
+      title: "1.º classificados — prémios por dupla",
+      items: [
+        "M3 — 100€",
+        "M4 — 50€",
+        "M5 — 1 aula de padel + jantar",
+        "M6 — 1 aula de padel + 20€ em consumíveis no BLOKO",
+        "F5 — 50€",
+        "F6 — 1 aula de padel + 20€ em consumíveis no BLOKO",
+        "MX4 — 40€ em consumíveis no BLOKO",
+        "MX5 — 1 aula de padel",
+      ],
+    },
+    {
+      title: "2.º classificados — prémios por dupla",
+      items: [
+        "M3, M4, M5, F5 e MX4 — 30€ em consumíveis no BLOKO",
+        "M6, F6 e MX5 — 20€ em consumíveis no BLOKO",
+      ],
+    },
+  ],
+  registerUrl: "https://padelteams.pt/info/competition?k=Y2lkPTgwMDg%3D",
+  partnerUrl: site.whatsappCommunityUrl,
+  hasDetailPage: true,
+  days: [
+    { label: "Quinta-feira, 7 de Janeiro", gallerySlug: "dia-1", date: "2027-01-07" },
+    { label: "Sexta-feira, 8 de Janeiro", gallerySlug: "dia-2", date: "2027-01-08" },
+    { label: "Sábado, 9 de Janeiro", gallerySlug: "dia-3", date: "2027-01-09" },
+    { label: "Domingo, 10 de Janeiro", gallerySlug: "dia-4", date: "2027-01-10" },
+  ],
+  resultsUrl: "https://padelteams.pt/info/competition?k=Y2lkPTgwMDg%3D",
+  padelteamsStatsUrl: "https://padelteams.pt/info/competition?k=Y2lkPTgwMDg%3D",
+  padelteamsCid: "8008",
+  // Os diretos/vídeos do YouTube aparecem se o título tiver "Mudda Domus".
+  youtubeFilter: "mudda domus",
+};
+
+export const upcomingTournaments: TournamentEntry[] = [iiTorneioSocialMuddaDomus];
 
 // Torneios Sociais já realizados — nomes reais dos eventos do clube.
 // Ordenados do mais recente para o mais antigo.
@@ -554,7 +616,7 @@ export const pastTournaments: TournamentEntry[] = [
   },
   {
     slug: "torneio-social-mudda-domus",
-    name: "Torneio Social — Rede Imobiliária Mudda Domus",
+    name: "I Torneio Social — Rede Imobiliária Mudda Domus",
     dates: "9 a 11 de Janeiro",
     tag: "Torneio Social",
     summary: "Mais de 700€ em prémios.",

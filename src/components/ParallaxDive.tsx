@@ -16,6 +16,7 @@ export default function ParallaxDive({
   overlay = true,
   mobilePosition = "center",
   mobileSize = "cover",
+  desktopPosition = "center",
 }: {
   image: string;
   children: ReactNode;
@@ -29,6 +30,9 @@ export default function ParallaxDive({
    * Pass something like "auto 160%" to zoom in first, so positioning can
    * actually hide an unwanted part of the photo (e.g. a glass-wall reflection). */
   mobileSize?: string;
+  /** background-position from the sm breakpoint up: a portrait photo in a wide hero shows
+   * only a horizontal band, so "center 25%" keeps a player's head and racket in view. */
+  desktopPosition?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -61,8 +65,14 @@ export default function ParallaxDive({
         className="absolute inset-0 sm:hidden"
       />
       <motion.div
-        style={{ scale, opacity, filter, backgroundImage: `url("${desktopImage}")` }}
-        className="absolute inset-0 bg-cover bg-center hidden sm:block"
+        style={{
+          scale,
+          opacity,
+          filter,
+          backgroundImage: `url("${desktopImage}")`,
+          backgroundPosition: desktopPosition,
+        }}
+        className="absolute inset-0 bg-cover hidden sm:block"
       />
       {overlay && (
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/60 to-[var(--color-bg)]" />

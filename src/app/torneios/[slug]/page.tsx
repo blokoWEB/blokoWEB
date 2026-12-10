@@ -198,7 +198,9 @@ export default async function TournamentDetailPage({ params }: PageProps<"/torne
                 </div>
               )}
 
-              <div className="hidden sm:flex flex-wrap gap-3">
+              {/* Também em telemóvel: Inscrever e Encontrar Parceiro só existem com inscrições abertas;
+                  Resultados e Fotos só a partir do primeiro dia (antes disso as secções estão vazias). */}
+              <div className="mt-6 sm:mt-0 flex flex-wrap gap-3">
                 {tournament.registerUrl && !registrationClosed && (
                   <a
                     href={tournament.registerUrl}
@@ -209,23 +211,6 @@ export default async function TournamentDetailPage({ params }: PageProps<"/torne
                     Inscrever <ArrowRight size={15} />
                   </a>
                 )}
-                {(hasCompetition || tournament.resultsUrl) && (
-                  <a
-                    href={hasCompetition ? "#competicao" : tournament.resultsUrl}
-                    {...(hasCompetition ? {} : { target: "_blank", rel: "noreferrer" })}
-                    className="inline-flex items-center gap-2 font-display uppercase tracking-wide px-6 py-3.5 rounded-full border border-white/20 text-white hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] transition-colors"
-                  >
-                    <Trophy size={15} /> Ver Resultados
-                  </a>
-                )}
-                {galleryDays.length > 0 && (
-                  <a
-                    href="#galeria"
-                    className="inline-flex items-center gap-2 font-display uppercase tracking-wide px-6 py-3.5 rounded-full border border-white/20 text-white hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] transition-colors"
-                  >
-                    <Images size={15} /> Ver Fotos
-                  </a>
-                )}
                 {tournament.partnerUrl && !registrationClosed && (
                   <a
                     href={tournament.partnerUrl}
@@ -234,6 +219,23 @@ export default async function TournamentDetailPage({ params }: PageProps<"/torne
                     className="inline-flex items-center gap-2 font-display uppercase tracking-wide px-6 py-3.5 rounded-full border border-white/20 text-white hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] transition-colors"
                   >
                     <Users size={15} /> Encontrar Parceiro
+                  </a>
+                )}
+                {registrationClosed && (hasCompetition || tournament.resultsUrl) && (
+                  <a
+                    href={hasCompetition ? "#competicao" : tournament.resultsUrl}
+                    {...(hasCompetition ? {} : { target: "_blank", rel: "noreferrer" })}
+                    className="inline-flex items-center gap-2 font-display uppercase tracking-wide px-6 py-3.5 rounded-full border border-white/20 text-white hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] transition-colors"
+                  >
+                    <Trophy size={15} /> Ver Resultados
+                  </a>
+                )}
+                {registrationClosed && galleryDays.length > 0 && (
+                  <a
+                    href="#galeria"
+                    className="inline-flex items-center gap-2 font-display uppercase tracking-wide px-6 py-3.5 rounded-full border border-white/20 text-white hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] transition-colors"
+                  >
+                    <Images size={15} /> Ver Fotos
                   </a>
                 )}
               </div>

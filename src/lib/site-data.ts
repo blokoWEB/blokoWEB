@@ -582,7 +582,7 @@ const iiTorneioSocialMuddaDomus: TournamentEntry = {
       ],
     },
   ],
-  registerUrl: "https://padelteams.pt/info/competition?k=Y2lkPTgwMDg%3D",
+  registerUrl: "https://padelteams.pt/p/lqszdq",
   partnerUrl: site.whatsappCommunityUrl,
   hasDetailPage: true,
   days: [

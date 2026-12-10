@@ -558,8 +558,8 @@ const iiTorneioSocialMuddaDomus: TournamentEntry = {
     "Inscrições até 4 de Janeiro",
   ],
   poster: "/images/posters/poster-ii-torneio-social-mudda-domus.webp",
-  cover: "/images/torneios/mudda-domus-ii-salto.jpg",
-  coverPosition: "center 25%",
+  cover: "/images/torneios/mudda-domus-ii-servico.jpg",
+  coverPosition: "center 35%",
   prizes: [
     {
       title: "1.º classificados — prémios por dupla",

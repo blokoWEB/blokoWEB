@@ -267,10 +267,10 @@ export default async function TournamentDetailPage({ params }: PageProps<"/torne
         <section id="premios" className="container-bloko scroll-mt-40 py-12 sm:py-20">
           <ScrollReveal className="max-w-2xl mb-10">
             <p className="font-display text-xs tracking-[0.3em] uppercase text-[var(--color-blue-soft)] mb-4">
-              Prémios
+              Recompensas
             </p>
             <h2 className="font-display font-bold text-3xl md:text-4xl uppercase">
-              O que se ganha
+              Prémios em jogo
             </h2>
           </ScrollReveal>
           <div className="grid md:grid-cols-2 gap-5">

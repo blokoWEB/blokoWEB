@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Só há uma liga: /ligas leva à Liga Corporativa (temporário, até haver mais ligas).
+      { source: "/ligas", destination: "/ligas/corporativa", permanent: false },
+      // Endereço curto impresso nos cartazes (bloko.com.pt/LCB).
+      { source: "/LCB", destination: "/ligas/corporativa", permanent: false },
+      { source: "/lcb", destination: "/ligas/corporativa", permanent: false },
       // URLs antigos ainda indexados pelo Google (sitelinks), de antes da
       // reestruturação do site — redireciona para as páginas atuais em vez
       // de deixar cair em 404.

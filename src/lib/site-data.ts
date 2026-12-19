@@ -70,6 +70,8 @@ export const navLinks: NavLink[] = [
       { href: "/torneios", label: "Torneios" },
       { href: "/torneios/ii-torneio-social-mudda-domus", label: "Torneio Mudda Domus", nested: true },
       { href: "/torneios/torneio-social-outubro-2026", label: "Torneio Carlsberg", nested: true },
+      { href: "/ligas", label: "Ligas" },
+      { href: "/ligas/corporativa", label: "Liga Corporativa", nested: true },
       { href: "/padel/precario", label: "Preçário" },
     ],
   },
@@ -596,6 +598,28 @@ const iiTorneioSocialMuddaDomus: TournamentEntry = {
   padelteamsCid: "8008",
   // Os diretos/vídeos do YouTube aparecem se o título tiver "Mudda Domus".
   youtubeFilter: "mudda domus",
+};
+
+// Liga Corporativa 2027 — página /ligas/corporativa.
+export const ligaCorporativa: {
+  /** Link de inscrição: enquanto não existir, os botões abrem o WhatsApp do clube. */
+  registerUrl?: string;
+  rounds: number;
+  numbers: { value: string; label: string; note: string }[];
+  dates: { date: string; day: string; label: string; time?: string; highlight?: boolean }[];
+} = {
+  rounds: 15,
+  numbers: [
+    { value: "3-4", label: "jogadores", note: "por equipa" },
+    { value: "16", label: "equipas", note: "no máximo" },
+    { value: "30€", label: "inscrição", note: "por equipa" },
+  ],
+  dates: [
+    { date: "2027-01-11", day: "11 Jan", label: "Abertura de inscrições", time: "18h00" },
+    { date: "2027-01-18", day: "18 Jan", label: "Fecho de inscrições", time: "00h00" },
+    { date: "2027-01-19", day: "19 Jan", label: "Sorteio e calendário das jornadas" },
+    { date: "2027-01-25", day: "25 Jan", label: "Início da competição", highlight: true },
+  ],
 };
 
 export const upcomingTournaments: TournamentEntry[] = [iiTorneioSocialMuddaDomus];

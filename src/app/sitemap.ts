@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/padel/aula-experimental", priority: 0.8, changeFrequency: "weekly" },
     { path: "/academia", priority: 0.7, changeFrequency: "weekly" },
     { path: "/torneios", priority: 0.7, changeFrequency: "weekly" },
+    { path: "/ligas/corporativa", priority: 0.7, changeFrequency: "weekly" },
     { path: "/sobre", priority: 0.6, changeFrequency: "monthly" },
     { path: "/sobre/eventos", priority: 0.6, changeFrequency: "monthly" },
     { path: "/sobre/equipa", priority: 0.5, changeFrequency: "monthly" },

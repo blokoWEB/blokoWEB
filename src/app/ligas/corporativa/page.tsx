@@ -19,25 +19,41 @@ const whatsappHref = `${site.whatsappUrl}?text=${encodeURIComponent(
   "Olá! Quero saber mais sobre a Liga Corporativa."
 )}`;
 
-/** "Inscrever equipa" quando houver link de inscrição; até lá, WhatsApp do clube. */
-function LigaCta() {
+const ctaBase =
+  "inline-flex items-center gap-2 font-display uppercase tracking-wide whitespace-nowrap px-5 sm:px-6 py-3.5 rounded-full text-sm sm:text-base";
+
+/** "Inscrever equipa" fica inativo ("Em breve") até haver link de inscrição em `liga.registerUrl`. */
+function LigaCta({ className = "" }: { className?: string }) {
   return (
-    <a
-      href={liga.registerUrl ?? whatsappHref}
-      target="_blank"
-      rel="noreferrer"
-      className="inline-flex items-center gap-2 font-display uppercase tracking-wide px-6 py-3.5 rounded-full bg-[var(--color-lime)] text-black glow-lime hover:bg-[var(--color-lime-soft)] transition-colors"
-    >
+    <div className={`flex flex-wrap gap-3 ${className}`}>
       {liga.registerUrl ? (
-        <>
+        <a
+          href={liga.registerUrl}
+          target="_blank"
+          rel="noreferrer"
+          className={`${ctaBase} bg-[var(--color-lime)] text-black glow-lime hover:bg-[var(--color-lime-soft)] transition-colors`}
+        >
           Inscrever equipa <ArrowRight size={15} />
-        </>
+        </a>
       ) : (
-        <>
-          <MessageCircle size={15} /> Falar connosco
-        </>
+        <button
+          type="button"
+          disabled
+          className={`${ctaBase} cursor-not-allowed bg-[var(--color-lime)] text-black`}
+        >
+          Inscrever equipa
+          <span className="rounded-full bg-black px-2 py-1 text-[10px] text-white">Em breve</span>
+        </button>
       )}
-    </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noreferrer"
+        className={`${ctaBase} border border-white/20 text-white hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] transition-colors`}
+      >
+        <MessageCircle size={15} /> Falar connosco
+      </a>
+    </div>
   );
 }
 
@@ -54,7 +70,7 @@ export default function LigaCorporativaPage() {
         <p className="mt-6 mb-8 max-w-xl text-white/80">
           Inscrições de 11 a 18 de Janeiro. Arranque a 25 de Janeiro de 2027.
         </p>
-        <LigaCta />
+        <LigaCta className="justify-center" />
       </ParallaxDive>
 
       {/* Equipa */}

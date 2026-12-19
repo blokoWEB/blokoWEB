@@ -68,7 +68,7 @@ export const navLinks: NavLink[] = [
       { href: "/padel/aulas", label: "Aulas de Padel" },
       { href: "/academia", label: "Academia BLOKO" },
       { href: "/torneios", label: "Torneios" },
-      { href: "/torneios/ii-torneio-social-mudda-domus", label: "Torneio Mudda Domus", nested: true },
+      { href: "/torneios/ii-torneio-social-mudda-domus", label: "II Torneio Social Mudda Domus", nested: true },
       { href: "/torneios/torneio-social-outubro-2026", label: "Torneio Carlsberg", nested: true },
       { href: "/ligas", label: "Ligas" },
       { href: "/ligas/corporativa", label: "Liga Corporativa", nested: true },
@@ -602,7 +602,7 @@ const iiTorneioSocialMuddaDomus: TournamentEntry = {
 
 // Liga Corporativa 2027 — página /ligas/corporativa.
 export const ligaCorporativa: {
-  /** Link de inscrição: enquanto não existir, os botões abrem o WhatsApp do clube. */
+  /** Link de inscrição: enquanto não existir, o botão "Inscrever equipa" fica inativo ("Em breve"). */
   registerUrl?: string;
   rounds: number;
   numbers: { value: string; label: string; note: string }[];

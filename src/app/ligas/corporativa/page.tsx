@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description:
     "Liga Corporativa BLOKO: equipas de 3 a 4 jogadores, 15 jornadas e mais de 1000€ em prémios. Inscrições de 11 a 18 de Janeiro, arranque a 25 de Janeiro de 2027.",
   path: "/ligas/corporativa",
-  image: "/images/ligas/liga-corporativa-og.jpg",
+  image: "/images/ligas/liga-corporativa-smash-og.jpg",
 });
 
 const eyebrow = "font-display text-xs tracking-[0.3em] uppercase text-[var(--color-blue-soft)] mb-4";
@@ -44,7 +44,7 @@ function LigaCta() {
 export default function LigaCorporativaPage() {
   return (
     <div>
-      <ParallaxDive image="/images/ligas/liga-corporativa.jpg" desktopPosition="center top">
+      <ParallaxDive image="/images/ligas/liga-corporativa-smash.jpg" desktopPosition="center top">
         <p className="font-display text-xs tracking-[0.4em] uppercase text-[var(--color-lime)] mb-4">
           Está de volta
         </p>
